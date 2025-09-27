@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GRoupHTLr</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: url('https://i.ibb.co/JgsJ4dC/4999.jpg') no-repeat center center fixed;
+            background-size: cover;
+            font-family: 'Arial', sans-serif; /* خط واضح */
+            color: #ffffff; /* لون واضح */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            flex-direction: column;
+            text-align: center;
+        }
+
+        .image-container img {
+            width: 750px;
+            height: auto;
+            border: 2px solid #ff0000;
+            border-radius: 15px;
+            box-shadow: 0 0 15px rgba(0, 0, 255, 0.7);
+        }
+
+        .info {
+            margin-top: 20px;
+            font-size: 1.2em;
+            color: #ffffff;
+            background-color: rgba(0, 0, 0, 0.6); /* خلفية نصف شفافة */
+            padding: 15px;
+            border-radius: 10px;
+            letter-spacing: 2px;
+            text-align: left;
+            max-width: 600px;
+            white-space: pre-wrap;
+            font-family: 'Courier New', Courier, monospace;
+        }
+
+        .text {
+            margin-top: 20px;
+            font-size: 2.5em;
+            color: #ffffff;
+            text-shadow: 0 0 5px #ff0000, 0 0 10px #ff0000;
+            letter-spacing: 3px;
+            font-weight: bold;
+        }
+
+        @media (max-width: 768px) {
+            .text {
+                font-size: 1.8em;
+            }
+            .info {
+                font-size: 1em;
+                padding: 10px;
+                max-width: 90%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="text">تتعب لو ؟ معي تلعب</div>
+
+    <div class="info" id="ip-info">
+        <strong>IP: <span id="ip"></span></strong><br>
+        <span><strong>City:</strong> <span id="city"></span></span><br>
+        <span><strong>Region:</strong> <span id="region"></span></span><br>
+        <span><strong>Country:</strong> <span id="country"></span></span><br>
+        <span><strong>Location:</strong> <span id="loc"></span></span><br>
+        <span><strong>Organization:</strong> <span id="org"></span></span><br>
+        <span><strong>Timezone:</strong> <span id="timezone"></span></span>
+    </div>
+
+    <div class="text">GRoupHTLr : discord.gg/9k</div>
+
+    <script>
+        fetch('https://ipinfo.io/json') // ضع التوكن إذا احتجت
+        .then(response => response.json())
+        .then(data => {
+            document.getElementById('ip').textContent = data.ip || '';
+            document.getElementById('city').textContent = data.city || '';
+            document.getElementById('region').textContent = data.region || '';
+            document.getElementById('country').textContent = data.country || '';
+            document.getElementById('loc').textContent = data.loc || '';
+            document.getElementById('org').textContent = data.org || '';
+            document.getElementById('timezone').textContent = data.timezone || '';
+        })
+        .catch(error => {
+            document.getElementById('ip-info').textContent = 'Error loading IP information.';
+            console.error(error);
+        });
+    </script>
+</body>
+</html>
